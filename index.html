@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoverCraft — 1-Click University Cover Page Designer</title>
+
+  <!-- Google Fonts (clean sans-serif + serif options) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Roboto+Slab:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Library scripts loaded from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===================== TOP NAVBAR ===================== -->
+  <header class="navbar">
+    <div class="nav-brand">
+      <span class="brand-mark">🎓</span>
+      <span class="brand-name">CoverCraft</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#templates-section">Templates</a>
+      <a href="#about-section">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== MOBILE TABS ===================== -->
+    <div class="tabbar" id="tabbar">
+      <button class="tab active" data-tab="form" type="button">✏️ Fill Form</button>
+      <button class="tab" data-tab="preview" type="button">👁 Preview</button>
+    </div>
+
+    <!-- ===================== MAIN LAYOUT ===================== -->
+    <div class="layout" id="layout" data-tab="form">
+      <!-- ---------- LEFT: CONTROLS / FORM ---------- -->
+      <section class="controls" aria-label="Cover page settings">
+        <!-- Template selector -->
+        <div class="card">
+          <h2 class="card-title">1 · Choose a Template</h2>
+          <div id="template-grid" class="template-grid">
+            <!-- Template buttons injected by script.js -->
+          </div>
+        </div>
+
+        <!-- Theme picker (design themes as preview cards) -->
+        <div class="card">
+          <h2 class="card-title">2 · Cover Design Theme</h2>
+          <div id="theme-picker" class="theme-picker">
+            <!-- Theme cards injected by script.js -->
+          </div>
+        </div>
+
+        <!-- Editable fields -->
+        <div class="card">
+          <h2 class="card-title">3 · Your Details</h2>
+          <form id="cover-form" autocomplete="off">
+            <label>University / Institution
+              <input type="text" data-field="institution" placeholder="e.g. State University" />
+            </label>
+            <label>Department / Faculty
+              <input type="text" data-field="department" placeholder="e.g. Dept. of Computer Science" />
+            </label>
+            <label>Course Title
+              <input type="text" data-field="courseTitle" placeholder="e.g. Data Structures" />
+            </label>
+            <label>Course Code
+              <input type="text" data-field="courseCode" placeholder="e.g. CSE-2103" />
+            </label>
+            <label>Document Title (Assignment / Report / Letter)
+              <input type="text" data-field="docTitle" placeholder="e.g. Assignment on Sorting" />
+            </label>
+            <label>Student Name
+              <input type="text" data-field="studentName" placeholder="e.g. Jane Doe" />
+            </label>
+            <label>Student ID / Roll No.
+              <input type="text" data-field="studentId" placeholder="e.g. 20201100" />
+            </label>
+            <label>Section / Batch
+              <input type="text" data-field="section" placeholder="e.g. Section A / Batch 2020" />
+            </label>
+
+            <!-- Multiple "Submitted To" teachers -->
+            <div class="teachers-section">
+              <div class="teachers-head">Submitted To (Teacher(s))</div>
+              <div id="teachers-list" class="teachers-list"><!-- teacher entries injected --></div>
+              <button type="button" id="add-teacher-btn" class="btn-add">+ Add Another Teacher</button>
+            </div>
+
+            <label>Submission Date
+              <input type="date" data-field="date" />
+            </label>
+            <label>University Logo (optional)
+              <input type="file" id="logo-input" accept="image/*" />
+            </label>
+          </form>
+        </div>
+
+        <!-- Actions -->
+        <div class="card actions">
+          <button id="download-btn" class="btn btn-primary">⬇ Generate & Download PDF</button>
+          <button id="reset-btn" class="btn btn-ghost">↺ Reset</button>
+        </div>
+      </section>
+
+      <!-- ---------- RIGHT: LIVE PREVIEW ---------- -->
+      <section class="preview-pane" aria-label="Live preview">
+        <div class="preview-toolbar">
+          <span class="preview-label">Live Preview (A4)</span>
+          <span id="preview-status" class="preview-status"></span>
+        </div>
+        <!-- This element is captured by html2canvas to build the PDF -->
+        <div id="preview-page" class="preview-page theme-geometric">
+          <!-- Template markup injected here by script.js -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== TEMPLATES SECTION ===================== -->
+    <section id="templates-section" class="info-section">
+      <h2>Templates</h2>
+      <p>CoverCraft ships with six distinct, professionally inspired layouts. Pick one from the panel above — your details carry over automatically.</p>
+      <ul class="info-list">
+        <li><strong>Assignment</strong> — bold top bar, classic academic framing.</li>
+        <li><strong>Lab Report</strong> — dual accent border with a practical/experiment feel.</li>
+        <li><strong>Formal Letter</strong> — left-aligned letterhead style.</li>
+        <li><strong>Project Report</strong> — centered emblem layout with a results ribbon.</li>
+        <li><strong>Term Paper</strong> — serif typographic title block.</li>
+        <li><strong>Minimalist</strong> — clean modern grid with subtle accents.</li>
+      </ul>
+    </section>
+
+    <!-- ===================== ABOUT SECTION ===================== -->
+    <section id="about-section" class="info-section">
+      <h2>About</h2>
+      <p><strong>CoverCraft</strong> is a fully client-side cover page designer. Everything runs in your browser — no server, no database, no login. Your inputs stay in memory and are converted to a print-ready A4 PDF using jsPDF and html2canvas.</p>
+      <p>All layouts are original designs inspired by common academic conventions.</p>
+    </section>
+  </main>
+
+  <footer class="footer">© CoverCraft · Built for students, by students.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+/* =============================================================
+   CoverCraft — style.css
+   Organized by section:
+     1. Base / Reset
+     2. Navbar
+     3. Mobile Tabs
+     4. Layout (controls + preview)
+     5. Cards & Form controls
+     6. Template selector
+     7. Design Theme picker (preview cards)
+     8. Teachers (multiple submitted-to)
+     9. Buttons
+    10. Preview page (A4) + 6 templates
+    11. 5 Design Themes (theme-* classes)
+    12. Info sections / footer
+    13. Responsive
+   ============================================================= */
+
+/* ---------- 1. Base / Reset ---------- */
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #f4f6fb; color: #1f2937; line-height: 1.5;
+}
+h1,h2,h3 { margin:0 0 .4em; font-weight:700; }
+a { color:inherit; text-decoration:none; }
+main { display:block; }
+
+/* ---------- 2. Navbar ---------- */
+.navbar {
+  position: sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 12px 24px; background:#fff; border-bottom:1px solid #e5e7eb;
+  box-shadow:0 1px 6px rgba(0,0,0,.04);
+}
+.nav-brand { display:flex; align-items:center; gap:8px; font-weight:800; font-size:1.2rem; }
+.brand-mark { font-size:1.4rem; }
+.brand-name { background:linear-gradient(90deg,#1d4ed8,#7c3aed); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.nav-links { display:flex; gap:18px; font-weight:500; }
+.nav-links a { padding:6px 10px; border-radius:8px; transition:background .2s ease; }
+.nav-links a:hover { background:#eef2ff; }
+
+/* ---------- 3. Mobile Tabs ---------- */
+.tabbar { display:none; position:sticky; top:57px; z-index:40;
+  background:#fff; border-bottom:1px solid #e5e7eb; padding:0 12px; }
+.tab { flex:1; background:none; border:0; padding:14px 8px; font:inherit; font-weight:700;
+  color:#64748b; cursor:pointer; position:relative; }
+.tab.active { color:#1d4ed8; }
+.tab.active::after { content:""; position:absolute; left:20%; right:20%; bottom:0; height:3px;
+  background:#1d4ed8; border-radius:3px 3px 0 0; }
+
+/* ---------- 4. Layout ---------- */
+.layout { display:grid; grid-template-columns: 420px 1fr; gap:24px; padding:24px; align-items:start; }
+.controls { display:flex; flex-direction:column; gap:18px; }
+.preview-pane { position:sticky; top:84px; background:#e9edf5; border-radius:14px; padding:16px;
+  display:flex; flex-direction:column; align-items:center; gap:10px; }
+.preview-toolbar { width:100%; display:flex; justify-content:space-between; align-items:center;
+  font-size:.85rem; color:#475569; }
+.preview-status { color:#15803d; font-weight:600; }
+
+/* ---------- 5. Cards & Form ---------- */
+.card { background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:16px 18px;
+  box-shadow:0 1px 4px rgba(0,0,0,.03); }
+.card-title { font-size:.95rem; color:#374151; text-transform:uppercase; letter-spacing:.03em; }
+#cover-form { display:flex; flex-direction:column; gap:12px; margin-top:8px; }
+#cover-form label { display:flex; flex-direction:column; gap:4px; font-size:.82rem; color:#4b5563; font-weight:500; }
+#cover-form input[type="text"], #cover-form input[type="date"] {
+  padding:9px 11px; border:1px solid #d1d5db; border-radius:9px; font:inherit; font-size:.9rem;
+  color:#111827; background:#fafafa; transition:border-color .2s, box-shadow .2s;
+}
+#cover-form input:focus { outline:none; border-color:#6366f1; box-shadow:0 0 0 3px rgba(99,102,241,.15); background:#fff; }
+#cover-form input[type="file"] { font-size:.85rem; }
+
+/* ---------- 6. Template selector ---------- */
+.template-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:8px; }
+.tpl-btn { border:1px solid #d1d5db; background:#f9fafb; border-radius:10px; padding:10px 6px; cursor:pointer;
+  font-size:.78rem; font-weight:600; display:flex; flex-direction:column; align-items:center; gap:6px;
+  transition:transform .18s ease, border-color .18s, box-shadow .18s; }
+.tpl-btn:hover { transform:translateY(-2px); border-color:#6366f1; }
+.tpl-btn.active { border-color:#6366f1; box-shadow:0 0 0 3px rgba(99,102,241,.18); background:#eef2ff; }
+.tpl-thumb { width:100%; height:42px; border-radius:6px; background:linear-gradient(135deg,#e0e7ff,#c7d2fe);
+  position:relative; overflow:hidden; }
+.tpl-thumb::after { content:""; position:absolute; left:6px; right:6px; top:8px; height:4px; border-radius:2px; background:#6366f1; }
+.tpl-thumb::before { content:""; position:absolute; left:6px; right:6px; top:18px; height:2px; border-radius:2px;
+  background:rgba(99,102,241,.5); box-shadow:0 6px 0 rgba(99,102,241,.35),0 12px 0 rgba(99,102,241,.2); }
+
+/* ---------- 7. Design Theme picker (preview cards) ---------- */
+.theme-picker { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:8px; }
+.theme-card { border:1px solid #d1d5db; background:#fff; border-radius:10px; padding:8px; cursor:pointer;
+  display:flex; flex-direction:column; gap:6px; transition:transform .15s, border-color .15s, box-shadow .15s; }
+.theme-card:hover { transform:translateY(-2px); border-color:#6366f1; }
+.theme-card.active { border-color:#6366f1; box-shadow:0 0 0 3px rgba(99,102,241,.18); }
+.theme-card .tc-preview { height:54px; border-radius:6px; overflow:hidden; position:relative; background:#fff; }
+.theme-card .tc-name { font-size:.72rem; font-weight:600; text-align:center; color:#374151; }
+/* mini previews of each theme */
+.tc-geometric .tc-preview { background:linear-gradient(135deg,#1d4ed8 0 50%,#fff 50% 100%); }
+.tc-geometric .tc-preview::after { content:""; position:absolute; right:0; top:0; border-top:54px solid #3b82f6; border-left:30px solid transparent; }
+.tc-forest .tc-preview { background:#15803d; }
+.tc-forest .tc-preview::after { content:""; position:absolute; left:0; bottom:0; border-bottom:22px solid #0c2a18; border-right:30px solid transparent; }
+.tc-minimal .tc-preview { background:#fff; }
+.tc-minimal .tc-preview::after { content:""; position:absolute; left:8px; right:8px; top:24px; height:2px; background:#111; box-shadow:0 8px 0 #111; }
+.tc-classic .tc-preview { background:#fff; }
+.tc-classic .tc-preview::after { content:""; position:absolute; left:8px; right:8px; top:8px; height:6px; border-top:2px double #111; border-bottom:2px double #111; }
+.tc-gradient .tc-preview { background:linear-gradient(90deg,#7c3aed,#db2777); border-radius:6px 6px 14px 14px; }
+
+/* ---------- 8. Teachers (multiple submitted-to) ---------- */
+.teachers-section { border:1px dashed #cbd5e1; border-radius:10px; padding:12px; background:#fafbff; }
+.teachers-head { font-size:.82rem; font-weight:700; color:#374151; margin-bottom:8px; }
+.teachers-list { display:flex; flex-direction:column; gap:10px; }
+.teacher-entry { display:grid; grid-template-columns:1fr; gap:6px; padding:10px; border:1px solid #e2e8f0;
+  border-radius:9px; background:#fff; position:relative; }
+.teacher-entry input { padding:7px 9px; border:1px solid #d1d5db; border-radius:7px; font:inherit; font-size:.85rem; }
+.teacher-entry .te-row { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.btn-remove-teacher { position:absolute; top:6px; right:6px; border:0; background:#fee2e2; color:#b91c1c;
+  width:24px; height:24px; border-radius:50%; cursor:pointer; font-weight:800; line-height:1; }
+.btn-remove-teacher:hover { background:#fecaca; }
+.btn-add { margin-top:8px; border:1px dashed #6366f1; background:#eef2ff; color:#4338ca; border-radius:8px;
+  padding:8px; font:inherit; font-weight:600; cursor:pointer; }
+.btn-add:hover { background:#e0e7ff; }
+
+/* ---------- 9. Buttons ---------- */
+.actions { display:flex; flex-direction:column; gap:10px; }
+.btn { padding:12px 14px; border-radius:10px; font-weight:700; font-size:.95rem; cursor:pointer; border:1px solid transparent; transition:filter .15s, transform .1s; }
+.btn:active { transform:translateY(1px); }
+.btn-primary { background:linear-gradient(90deg,#1d4ed8,#4f46e5); color:#fff; }
+.btn-primary:hover { filter:brightness(1.08); }
+.btn-ghost { background:#fff; border-color:#d1d5db; color:#374151; }
+.btn-ghost:hover { background:#f3f4f6; }
+
+/* ---------- 10. Preview page (A4) ---------- */
+.preview-page { width:794px; max-width:100%; min-height:1123px; background:#fff; color:var(--ink,#0f172a);
+  position:relative; overflow:hidden; box-shadow:0 8px 30px rgba(0,0,0,.12); transition:opacity .25s ease; }
+.preview-page.switching { opacity:0; }
+.tpl { width:100%; min-height:1123px; padding:64px 70px; display:flex; flex-direction:column; }
+.tpl .logo { max-height:84px; max-width:200px; object-fit:contain; }
+.tpl .muted { color:#6b7280; }
+.tpl .accent-text { color:var(--accent); }
+.tpl .rule { height:3px; background:var(--accent); border:0; margin:14px 0; }
+.tpl .rule.thin { height:1px; background:var(--accent-2); }
+.tpl .spacer { flex:1; }
+
+/* ---- TPL 1: Assignment ---- */
+.tpl-assignment { font-family:'Inter',sans-serif; }
+.tpl-assignment .topbar { background:var(--accent); color:#fff; padding:22px 28px; border-radius:10px; display:flex; align-items:center; gap:18px; }
+.tpl-assignment .topbar .ttl { font-size:1.5rem; font-weight:800; letter-spacing:.04em; }
+.tpl-assignment .topbar small { display:block; opacity:.85; font-weight:500; }
+.tpl-assignment .center-block { text-align:center; margin-top:46px; }
+.tpl-assignment .doc-title { font-size:2.1rem; font-weight:800; color:var(--accent); margin:10px 0; }
+.tpl-assignment .course { font-size:1.05rem; color:var(--ink); }
+.tpl-assignment .meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 30px; margin-top:40px; }
+.tpl-assignment .meta-grid div { border-bottom:1px dashed #cbd5e1; padding:8px 0; }
+.tpl-assignment .meta-grid .k { font-size:.72rem; text-transform:uppercase; color:#64748b; letter-spacing:.05em; }
+.tpl-assignment .meta-grid .v { font-size:1rem; font-weight:600; }
+.tpl-assignment .submitted { margin-top:26px; text-align:right; font-size:.95rem; }
+
+/* ---- TPL 2: Lab Report ---- */
+.tpl-lab { font-family:'Inter',sans-serif; border:10px double var(--accent); padding:54px 60px; }
+.tpl-lab .lab-head { display:flex; justify-content:space-between; align-items:flex-start; }
+.tpl-lab h1 { font-size:1.7rem; color:var(--accent); }
+.tpl-lab .tag { background:var(--accent-soft); color:var(--accent); padding:6px 14px; border-radius:20px; font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+.tpl-lab .doc-title { font-size:1.9rem; font-weight:800; margin:30px 0 6px; }
+.tpl-lab .course { font-size:1.05rem; }
+.tpl-lab .table { margin-top:34px; border:1px solid #e2e8f0; border-radius:8px; overflow:hidden; }
+.tpl-lab .table .row { display:flex; border-bottom:1px solid #e2e8f0; }
+.tpl-lab .table .row:last-child { border-bottom:0; }
+.tpl-lab .table .k { width:42%; background:#f8fafc; padding:11px 16px; font-weight:600; color:#475569; font-size:.85rem; }
+.tpl-lab .table .v { padding:11px 16px; font-weight:600; flex:1; }
+.tpl-lab .footer-note { margin-top:24px; font-size:.82rem; color:#64748b; text-align:center; }
+
+/* ---- TPL 3: Formal Letter ---- */
+.tpl-letter { font-family:'Inter',sans-serif; }
+.tpl-letter .letterhead { border-bottom:3px solid var(--accent); padding-bottom:16px; display:flex; align-items:center; gap:16px; }
+.tpl-letter .letterhead .org { font-size:1.3rem; font-weight:800; color:var(--accent); }
+.tpl-letter .letterhead .dept { font-size:.85rem; color:#64748b; }
+.tpl-letter .addr { margin-top:28px; font-size:.92rem; line-height:1.7; }
+.tpl-letter .date-line { margin-top:20px; font-weight:600; }
+.tpl-letter .salut { margin-top:18px; font-size:1.05rem; font-weight:700; }
+.tpl-letter .body-title { margin-top:14px; font-size:1.5rem; font-weight:800; color:var(--accent); }
+.tpl-letter .sign { margin-top:40px; }
+.tpl-letter .sign .name { font-weight:800; }
+.tpl-letter .sign .role { color:#64748b; font-size:.85rem; }
+
+/* ---- TPL 4: Project Report ---- */
+.tpl-project { font-family:'Roboto Slab',serif; text-align:center; align-items:center; justify-content:flex-start; }
+.tpl-project .emblem { width:96px; height:96px; border-radius:50%; border:4px solid var(--accent); display:flex; align-items:center; justify-content:center; font-size:2rem; color:var(--accent); margin-bottom:18px; }
+.tpl-project .org { font-size:1.25rem; font-weight:700; }
+.tpl-project .dept { font-size:.9rem; color:#64748b; margin-bottom:24px; }
+.tpl-project .doc-title { font-size:2.2rem; font-weight:700; color:var(--accent); max-width:560px; }
+.tpl-project .ribbon { margin:22px auto; background:var(--accent); color:#fff; padding:8px 26px; border-radius:24px; font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; font-family:'Inter',sans-serif; }
+.tpl-project .meta { margin-top:30px; display:inline-grid; gap:8px; font-family:'Inter',sans-serif; font-size:1rem; }
+.tpl-project .meta span b { color:var(--accent); }
+
+/* ---- TPL 5: Term Paper ---- */
+.tpl-term { font-family:'Playfair Display',serif; }
+.tpl-term .kicker { font-family:'Inter',sans-serif; text-transform:uppercase; letter-spacing:.3em; font-size:.72rem; color:var(--accent); }
+.tpl-term .doc-title { font-size:2.8rem; line-height:1.1; font-weight:800; margin:12px 0; }
+.tpl-term .byline { font-family:'Inter',sans-serif; font-size:1rem; margin-top:18px; }
+.tpl-term .byline b { color:var(--accent); }
+.tpl-term .divider { width:120px; height:4px; background:var(--accent); margin:34px 0; }
+.tpl-term .facts { font-family:'Inter',sans-serif; font-size:.95rem; display:grid; gap:6px; }
+.tpl-term .facts span b { display:inline-block; width:160px; color:#64748b; }
+
+/* ---- TPL 6: Minimalist ---- */
+.tpl-min { font-family:'Inter',sans-serif; }
+.tpl-min .mtop { display:flex; justify-content:space-between; align-items:center; }
+.tpl-min .dot { width:14px; height:14px; border-radius:50%; background:var(--accent); display:inline-block; margin-right:8px; }
+.tpl-min .org { font-weight:800; font-size:1.1rem; }
+.tpl-min .doc-title { font-size:2.4rem; font-weight:800; letter-spacing:-.01em; margin:60px 0 8px; }
+.tpl-min .course { color:#64748b; font-size:1.05rem; }
+.tpl-min .grid2 { margin-top:50px; display:grid; grid-template-columns:1fr 1fr; gap:18px 40px; }
+.tpl-min .grid2 .item .k { font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+.tpl-min .grid2 .item .v { font-size:1rem; font-weight:600; }
+
+/* ---------- 11. DESIGN THEMES ----------
+   Each theme sets --accent / --accent-2 / --accent-soft / --ink and
+   optional decorative pseudo-elements. Applied via class on #preview-page. */
+.preview-page.theme-geometric {
+  --accent:#1d4ed8; --accent-2:#3b82f6; --accent-soft:#e0ecff; --ink:#0f172a;
+}
+.preview-page.theme-geometric::before {
+  content:""; position:absolute; top:0; right:0; width:0; height:0;
+  border-top:160px solid var(--accent-2); border-left:160px solid transparent; opacity:.9;
+}
+.preview-page.theme-geometric::after {
+  content:""; position:absolute; bottom:0; left:0; width:0; height:0;
+  border-bottom:120px solid var(--accent); border-right:120px solid transparent; opacity:.85;
+}
+
+.preview-page.theme-forest {
+  --accent:#15803d; --accent-2:#22c55e; --accent-soft:#e3f6e9; --ink:#0c2a18;
+}
+.preview-page.theme-forest::before {
+  content:""; position:absolute; top:0; left:0; right:0; height:14px; background:var(--accent);
+}
+.preview-page.theme-forest::after {
+  content:""; position:absolute; bottom:0; right:0; width:0; height:0;
+  border-bottom:140px solid var(--accent); border-left:140px solid transparent; opacity:.9;
+}
+
+.preview-page.theme-minimal {
+  --accent:#111827; --accent-2:#6b7280; --accent-soft:#f3f4f6; --ink:#111827;
+}
+/* no background shapes — only thin underlines (handled in templates via .rule.thin) */
+
+.preview-page.theme-classic {
+  --accent:#1f2937; --accent-2:#9ca3af; --accent-soft:#f9fafb; --ink:#111827;
+}
+.preview-page.theme-classic::before {
+  content:""; position:absolute; top:40px; left:50px; right:50px; height:8px;
+  border-top:2px double var(--accent); border-bottom:2px double var(--accent);
+}
+
+.preview-page.theme-gradient {
+  --accent:#7c3aed; --accent-2:#db2777; --accent-soft:#f5e9ff; --ink:#1e1b2e;
+}
+.preview-page.theme-gradient::before {
+  content:""; position:absolute; top:0; left:0; right:0; height:120px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2)); border-radius:0 0 28px 28px;
+}
+
+/* ---------- 12. Info sections / footer ---------- */
+.info-section { max-width:980px; margin:10px auto; padding:24px; background:#fff; border:1px solid #e5e7eb; border-radius:14px; }
+.info-section h2 { font-size:1.3rem; }
+.info-list { padding-left:18px; line-height:1.9; }
+.footer { text-align:center; padding:24px; color:#94a3b8; font-size:.85rem; }
+
+/* ---------- 13. Responsive ---------- */
+@media (max-width: 980px) {
+  .layout { grid-template-columns:1fr; }
+  .preview-pane { position:static; }
+  .preview-page { width:100%; min-height:auto; }
+  /* Tab behavior: show only active panel */
+  .tabbar { display:flex; }
+  .layout[data-tab="form"] .preview-pane { display:none; }
+  .layout[data-tab="preview"] .controls { display:none; }
+}
+@media (max-width: 560px) {
+  .layout { padding:14px; }
+  .template-grid { grid-template-columns:repeat(2,1fr); }
+  .theme-picker { grid-template-columns:repeat(2,1fr); }
+  .tpl { padding:40px 30px; }
+  .tpl-lab { padding:34px 30px; }
+  .nav-links { gap:10px; }
+}
