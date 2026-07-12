@@ -386,18 +386,29 @@
     flashStatus("Generating…");
     const { jsPDF } = window.jspdf;
     const canvas = await html2canvas(previewPage, {
-      scale: 2, useCORS: true, backgroundColor: "#ffffff",
-      windowWidth: previewPage.scrollWidth, windowHeight: previewPage.scrollHeight
+      scale: 2, useCORS: true, backgroundColor: "#ffffff"
     });
+
+    // Guard against zero/NaN dimensions (prevents "Invalid coordinates")
+    const cw = Number.isFinite(canvas.width) && canvas.width > 0 ? canvas.width : 1;
+    const ch = Number.isFinite(canvas.height) && canvas.height > 0 ? canvas.height : 1;
+
     const imgData = canvas.toDataURL("image/jpeg", 0.95);
     const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
     const pageW = pdf.internal.pageSize.getWidth();
     const pageH = pdf.internal.pageSize.getHeight();
-    const imgRatio = canvas.width / canvas.height;
-    const pageRatio = pageW / pageH;
+
+    const imgRatio = cw / ch;            // safe: ch is guaranteed > 0
+    const pageRatio = pageW / pageH;     // safe: pageH is 297
     let w = pageW, h = pageH;
     if (imgRatio > pageRatio) { h = pageW / imgRatio; } else { w = pageH * imgRatio; }
     const x = (pageW - w) / 2, y = (pageH - h) / 2;
+
+    if (![x, y, w, h].every(Number.isFinite) || w <= 0 || h <= 0) {
+      flashStatus("Export failed");
+      return;
+    }
+
     pdf.addImage(imgData, "JPEG", x, y, w, h);
     const base = (state.fields.docTitle || "Cover_Page").replace(/[^\w\-]+/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "");
     pdf.save((base || "Cover_Page") + ".pdf");
